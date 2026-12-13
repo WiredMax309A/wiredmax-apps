@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WiredMax Apps — Built on the tools, for the tools</title>
+<meta name="description" content="Apps by Max Wang (WiredMax), a licensed 309A electrician in Ontario: Sparky, GeoCue and KeyLines.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M55 5 L20 55 L45 55 L38 95 L80 40 L52 40 Z' fill='%23ffb020'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#070b14; --bg2:#0b1220; --card:rgba(255,255,255,.045);
+    --line:rgba(255,255,255,.09); --text:#eef2f8; --muted:#9aa7bd;
+    --amber:#ffb020; --amber2:#ff7a1a; --cyan:#38e1ff; --green:#3ddc97;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.65; overflow-x:hidden;
+  }
+  /* circuit-grid backdrop */
+  .backdrop{position:fixed;inset:0;z-index:-2;
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(255,176,32,.16), transparent 60%),
+      radial-gradient(800px 520px at -10% 30%, rgba(56,225,255,.10), transparent 60%),
+      linear-gradient(180deg,var(--bg) 0%,var(--bg2) 55%,var(--bg) 100%);
+  }
+  .grid{position:fixed;inset:0;z-index:-1;opacity:.5;
+    background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:44px 44px;
+    mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%);
+    -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%);
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  header{display:flex;justify-content:space-between;align-items:center;padding:26px 0}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.15rem;letter-spacing:.02em}
+  .logo svg{width:30px;height:30px;filter:drop-shadow(0 0 10px rgba(255,176,32,.55))}
+  .logo span{color:var(--amber)}
+  .lang-btn{background:var(--card);border:1px solid var(--line);color:var(--text);
+    padding:7px 16px;border-radius:999px;cursor:pointer;font-size:.88rem;transition:.2s}
+  .lang-btn:hover{border-color:var(--amber);color:var(--amber)}
+  .hero{text-align:center;padding:72px 0 58px}
+  .badge{display:inline-block;padding:6px 16px;border:1px solid rgba(255,176,32,.4);
+    border-radius:999px;color:var(--amber);font-size:.85rem;letter-spacing:.06em;
+    background:rgba(255,176,32,.07)}
+  h1{font-size:clamp(2.3rem,6vw,4rem);line-height:1.15;font-weight:850;margin:26px 0 18px;letter-spacing:-.01em}
+  h1 .grad{background:linear-gradient(92deg,var(--amber),var(--amber2) 55%,var(--cyan));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{max-width:640px;margin:0 auto;color:var(--muted);font-size:1.08rem}
+  .hero .cta{margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;padding:13px 30px;border-radius:12px;font-weight:700;text-decoration:none;transition:.2s;font-size:1rem}
+  .btn-primary{background:linear-gradient(92deg,var(--amber),var(--amber2));color:#1a1205;
+    box-shadow:0 8px 28px rgba(255,150,20,.35)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(255,150,20,.45)}
+  .btn-ghost{border:1px solid var(--line);color:var(--text);background:var(--card)}
+  .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+  .section-title{text-align:center;margin:70px 0 8px;font-size:1.7rem;font-weight:800}
+  .section-sub{text-align:center;color:var(--muted);margin-bottom:38px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;padding-bottom:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 28px;
+    backdrop-filter:blur(8px);transition:.25s;position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;
+    background:linear-gradient(90deg,var(--amber),var(--amber2));opacity:0;transition:.25s}
+  .card:hover{transform:translateY(-5px);border-color:rgba(255,176,32,.45)}
+  .card:hover::before{opacity:1}
+  .card.cyan::before{background:linear-gradient(90deg,var(--cyan),#2b8cff)}
+  .card.cyan:hover{border-color:rgba(56,225,255,.45)}
+  .card.green::before{background:linear-gradient(90deg,var(--green),#1db9a8)}
+  .card.green:hover{border-color:rgba(61,220,151,.45)}
+  .icon{width:58px;height:58px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+    font-size:1.7rem;margin-bottom:18px;background:rgba(255,176,32,.12);border:1px solid rgba(255,176,32,.3)}
+  .cyan .icon{background:rgba(56,225,255,.10);border-color:rgba(56,225,255,.3)}
+  .green .icon{background:rgba(61,220,151,.10);border-color:rgba(61,220,151,.3)}
+  .card h3{font-size:1.35rem;font-weight:800;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .status{font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:999px;letter-spacing:.04em}
+  .st-live{background:rgba(61,220,151,.15);color:var(--green);border:1px solid rgba(61,220,151,.4)}
+  .st-dev{background:rgba(255,176,32,.13);color:var(--amber);border:1px solid rgba(255,176,32,.4)}
+  .tagline{color:var(--amber);font-weight:600;font-size:.95rem;margin:4px 0 12px}
+  .cyan .tagline{color:var(--cyan)} .green .tagline{color:var(--green)}
+  .card p{color:var(--muted);font-size:.97rem}
+  .features{list-style:none;margin:16px 0 22px}
+  .features li{padding:5px 0 5px 24px;position:relative;color:#c6d0e2;font-size:.93rem}
+  .features li::before{content:"⚡";position:absolute;left:0;font-size:.8rem;top:7px}
+  .card .btn{padding:10px 22px;font-size:.93rem}
+  .btn-disabled{border:1px dashed var(--line);color:var(--muted);cursor:default;background:transparent}
+  .about{margin:76px auto 0;max-width:760px;text-align:center;background:var(--card);
+    border:1px solid var(--line);border-radius:20px;padding:42px 36px}
+  .about h2{font-size:1.5rem;font-weight:800;margin-bottom:14px}
+  .about p{color:var(--muted)}
+  .about .sig{margin-top:18px;font-weight:700;color:var(--text)}
+  footer{text-align:center;color:var(--muted);font-size:.88rem;padding:56px 0 40px}
+  footer a{color:var(--amber);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  @media(max-width:560px){.hero{padding:48px 0 40px}.about{padding:32px 22px}}
+</style>
+</head>
+<body>
+<div class="backdrop"></div><div class="grid"></div>
+<div class="wrap">
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 100 100"><path d="M55 5 L20 55 L45 55 L38 95 L80 40 L52 40 Z" fill="#ffb020"/></svg>
+      Wired<span>Max</span>&nbsp;Apps
+    </div>
+    <button class="lang-btn" id="langBtn" onclick="toggleLang()">EN</button>
+  </header>
+
+  <section class="hero">
+    <span class="badge" data-zh="⚡ 安省 309A 持证电工亲手打造" data-en="⚡ Built by a licensed 309A electrician in Ontario">⚡ 安省 309A 持证电工亲手打造</span>
+    <h1><span data-zh="干活的人做的 App，" data-en="Apps built by the person ">干活的人做的 App，</span><br>
+        <span class="grad" data-zh="给干活的人用。" data-en="who does the work.">给干活的人用。</span></h1>
+    <p data-zh="每一个 App 都来自真实工地和真实生活里遇到的麻烦——先解决自己的问题，再分享给同行。"
+       data-en="Every app here started as a real annoyance on a real job site or in real life — solved for myself first, then shared.">
+       每一个 App 都来自真实工地和真实生活里遇到的麻烦——先解决自己的问题，再分享给同行。</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#apps" data-zh="看看这些 App" data-en="See the apps">看看这些 App</a>
+      <a class="btn btn-ghost" href="https://github.com/WiredMax309A" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section>
+
+  <h2 class="section-title" id="apps" data-zh="我的 App" data-en="The Apps">我的 App</h2>
+  <p class="section-sub" data-zh="持续更新中，下载与版本说明都在各 App 页面" data-en="Actively developed — downloads and release notes live on each app's page">持续更新中，下载与版本说明都在各 App 页面</p>
+
+  <div class="cards">
+    <!-- Sparky -->
+    <article class="card">
+      <div class="icon">⚡</div>
+      <h3>Sparky <span class="status st-live" data-zh="团队内测中" data-en="Team beta">团队内测中</span></h3>
+      <div class="tagline" data-zh="电工现场材料 · 语音清单" data-en="Voice-to-list for electricians">电工现场材料 · 语音清单</div>
+      <p data-zh="在工地上对着手机说一遍要用的材料，自动整理成清单——不用停下手里的活掏本子记。"
+         data-en="Say the materials you need out loud on site and get a tidy list — no stopping work to scribble notes.">
+         在工地上对着手机说一遍要用的材料，自动整理成清单——不用停下手里的活掏本子记。</p>
+      <ul class="features">
+        <li data-zh="语音录入，自动拆分材料条目" data-en="Voice input, auto-split into material items">语音录入，自动拆分材料条目</li>
+        <li data-zh="中英双语，清单一键分享给团队" data-en="Chinese / English, share lists with your crew">中英双语，清单一键分享给团队</li>
+        <li data-zh="工地照片、图纸团队共享" data-en="Shared site photos and drawings">工地照片、图纸团队共享</li>
+      </ul>
+      <a class="btn btn-primary" href="https://github.com/WiredMax309A/sparkcheck-releases/releases" target="_blank" rel="noopener"
+         data-zh="下载 Android 版" data-en="Download for Android">下载 Android 版</a>
+    </article>
+
+    <!-- GeoCue -->
+    <article class="card cyan">
+      <div class="icon">📍</div>
+      <h3>GeoCue <span class="status st-dev" data-zh="开发中" data-en="In development">开发中</span></h3>
+      <div class="tagline" data-zh="离家 / 到达 · 地理围栏提醒" data-en="Geofence reminders, phone + watch">离家 / 到达 · 地理围栏提醒</div>
+      <p data-zh="出门忘带钥匙、到公司忘打卡？手机和手表在你跨过那条线的时候震你一下。"
+         data-en="Forgot your keys leaving home, or to clock in at work? Your phone and watch buzz you right as you cross the line.">
+         出门忘带钥匙、到公司忘打卡？手机和手表在你跨过那条线的时候震你一下。</p>
+      <ul class="features">
+        <li data-zh="纯本地运行，位置数据不出手机" data-en="Fully on-device — location never leaves your phone">纯本地运行，位置数据不出手机</li>
+        <li data-zh="Wear OS 手表全屏提醒 + 震动" data-en="Wear OS full-screen alert with vibration">Wear OS 手表全屏提醒 + 震动</li>
+        <li data-zh="捏合停震、翻腕关页，单手搞定" data-en="Pinch to silence, flick wrist to dismiss">捏合停震、翻腕关页，单手搞定</li>
+      </ul>
+      <span class="btn btn-disabled" data-zh="敬请期待" data-en="Coming soon">敬请期待</span>
+    </article>
+
+    <!-- KeyLines -->
+    <article class="card green">
+      <div class="icon">🗣️</div>
+      <h3>KeyLines <span data-zh="键句" data-en="">键句</span> <span class="status st-dev" data-zh="开发中" data-en="In development">开发中</span></h3>
+      <div class="tagline" data-zh="英语口语句型 · 离线训练" data-en="Offline English speaking trainer">英语口语句型 · 离线训练</div>
+      <p data-zh="不背单词表，练真正能开口说的句型。听力、口语、情景对话，每天五分钟。"
+         data-en="No vocabulary lists — practice sentence patterns you can actually say. Listening, speaking and dialogues, five minutes a day.">
+         不背单词表，练真正能开口说的句型。听力、口语、情景对话，每天五分钟。</p>
+      <ul class="features">
+        <li data-zh="精选句型，质量重于数量" data-en="Curated patterns — quality over quantity">精选句型，质量重于数量</li>
+        <li data-zh="离线优先，没网也能练" data-en="Offline-first, works without a connection">离线优先，没网也能练</li>
+        <li data-zh="遗忘曲线复习，学过的不丢" data-en="Spaced repetition so it sticks">遗忘曲线复习，学过的不丢</li>
+      </ul>
+      <span class="btn btn-disabled" data-zh="敬请期待" data-en="Coming soon">敬请期待</span>
+    </article>
+  </div>
+
+  <section class="about">
+    <h2 data-zh="关于 WiredMax" data-en="About WiredMax">关于 WiredMax</h2>
+    <p data-zh="我是 Max Wang，安省 309A Red Seal 持证电工。白天在工地接线，晚上写代码——这些 App 都是被真实问题逼出来的：材料清单记不住、出门总忘东西、英语开口难。好用就分享出来，不好用就继续改。"
+       data-en="I'm Max Wang, a 309A Red Seal licensed electrician in Ontario. I wire buildings by day and write code by night. These apps were all forced into existence by real problems — material lists I couldn't keep track of, things I kept forgetting, English I couldn't get out of my mouth. If they work, I share them; if they don't, I keep fixing them.">
+       我是 Max Wang，安省 309A Red Seal 持证电工。白天在工地接线，晚上写代码——这些 App 都是被真实问题逼出来的：材料清单记不住、出门总忘东西、英语开口难。好用就分享出来，不好用就继续改。</p>
+    <div class="sig">— Max ⚡ Markham, Ontario</div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> WiredMax · app.wiredmax.cv ·
+    <a href="https://github.com/WiredMax309A" target="_blank" rel="noopener">GitHub</a>
+  </footer>
+</div>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  let lang = 'zh';
+  function toggleLang(){
+    lang = (lang === 'zh') ? 'en' : 'zh';
+    document.querySelectorAll('[data-zh]').forEach(el => {
+      el.textContent = el.dataset[lang];
+    });
+    document.documentElement.lang = (lang === 'zh') ? 'zh-CN' : 'en';
+    document.getElementById('langBtn').textContent = (lang === 'zh') ? 'EN' : '中文';
+  }
+</script>
+</body>
+</html>
