@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sparky 309A — Install &amp; Guide | WiredMax Apps</title>
+<meta name="description" content="Official install guide and usage notes for Sparky 309A v1.7.5 — voice material lists for electricians.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M55 5 L20 55 L45 55 L38 95 L80 40 L52 40 Z' fill='%23ffb020'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="theme-amber">
+<div class="backdrop"></div><div class="grid"></div>
+<div class="wrap">
+  <header>
+    <a class="logo" href="../">
+      <svg viewBox="0 0 100 100"><path d="M55 5 L20 55 L45 55 L38 95 L80 40 L52 40 Z" fill="#ffb020"/></svg>
+      Wired<span>Max</span>&nbsp;Apps
+    </a>
+    <div class="header-actions">
+      <a class="back-link" href="../" data-zh="← 返回首页" data-en="← All Apps">← 返回首页</a>
+      <button class="lang-btn" id="langBtn" onclick="toggleLang()">EN</button>
+    </div>
+  </header>
+
+  <section class="sub-hero">
+    <div class="app-icon">⚡</div>
+    <div><span class="badge" data-zh="团队内测中 · 正式版 v1.7.5" data-en="Team Beta · Official Release v1.7.5">团队内测中 · 正式版 v1.7.5</span></div>
+    <h1><span class="grad">Sparky 309A</span></h1>
+    <p data-zh="电工现场材料语音清单：在工地上说一遍要用的材料，自动整理成条目清单。安省 309A 持证电工开发。"
+       data-en="Voice material lists for electricians. Speak the materials on site, get an itemized list. Built by a 309A licensed electrician in Ontario.">
+       电工现场材料语音清单：在工地上说一遍要用的材料，自动整理成条目清单。安省 309A 持证电工开发。</p>
+    <div class="meta-row">
+      <span class="meta-pill accent">v1.7.5</span>
+      <span class="meta-pill" data-zh="仅支持 Android + Wear OS" data-en="Android + Wear OS">仅支持 Android + Wear OS</span>
+      <span class="meta-pill" data-zh="正式签名 APK" data-en="Official signed APK">正式签名 APK</span>
+    </div>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://github.com/WiredMax309A/sparkcheck-releases/releases/latest/download/sparkcheck-309a-v1.7.5.apk" target="_blank" rel="noopener"
+         data-zh="下载 Android 版 (v1.7.5)" data-en="Download APK (v1.7.5)">下载 Android 版 (v1.7.5)</a>
+      <a class="btn btn-ghost" href="https://github.com/WiredMax309A/sparkcheck-releases/releases/latest" target="_blank" rel="noopener"
+         data-zh="查看 GitHub 发布页" data-en="GitHub Releases">查看 GitHub 发布页</a>
+    </div>
+  </section>
+
+  <div class="guide-grid">
+    <!-- Install -->
+    <article class="guide-card">
+      <h2 data-zh="📲 安装步骤" data-en="📲 Install">📲 安装步骤</h2>
+      <ol class="steps">
+        <li data-zh="在安卓手机下载 APK 点开安装，提示时允许浏览器/文件管理器「安装未知应用」。"
+            data-en="Download the APK on your Android phone and tap to install. Allow &quot;install unknown apps&quot; for your browser/file manager if prompted.">
+            在安卓手机下载 APK 点开安装，提示时允许浏览器/文件管理器「安装未知应用」。</li>
+        <li data-zh="打开 Sparky，用邮箱注册后登录。"
+            data-en="Open Sparky and register with your email, then log in.">
+            打开 Sparky，用邮箱注册后登录。</li>
+        <li data-zh="创建公司，或按队长指引加入团队公司。"
+            data-en="Create your company or join your team's company as instructed by your team lead.">
+            创建公司，或按队长指引加入团队公司。</li>
+        <li data-zh-html="按提示授权：<strong>麦克风</strong>（语音录入必需）、<strong>通知</strong>（草稿确认与提醒）、<strong>相机/相册</strong>（工地照片，可选）。"
+            data-en-html="Grant permissions when prompted: <strong>Microphone</strong> (voice entry), <strong>Notifications</strong> (draft confirmations and reminders), <strong>Camera/Photos</strong> (site photos, optional).">
+            按提示授权：<strong>麦克风</strong>（语音录入必需）、<strong>通知</strong>（草稿确认与提醒）、<strong>相机/相册</strong>（工地照片，可选）。</li>
+      </ol>
+    </article>
+
+    <!-- Basic use -->
+    <article class="guide-card">
+      <h2 data-zh="🛠️ 基本用法" data-en="🛠️ Basic use">🛠️ 基本用法</h2>
+      <ul class="bullet-list">
+        <li data-zh-html="<strong>语音录入</strong>：打开工作单，点语音录入，自然说话报材料（如「12/2 线二十英尺、插座六个、开关两个」），检查拆分条目，修改后确认。"
+            data-en-html="<strong>Voice entry</strong>: open a work order, tap voice entry, speak materials naturally (e.g. &quot;twenty feet of twelve-two, six receptacles, two switches&quot;). Review the split items, edit if needed, then confirm.">
+            <strong>语音录入</strong>：打开工作单，点语音录入，自然说话报材料（如「12/2 线二十英尺、插座六个、开关两个」），检查拆分条目，修改后确认。</li>
+        <li data-zh-html="<strong>草稿</strong>：录入先成草稿，只有本人能确认自己的草稿。"
+            data-en-html="<strong>Drafts</strong>: entries land as drafts first; only you confirm your own drafts.">
+            <strong>草稿</strong>：录入先成草稿，只有本人能确认自己的草稿。</li>
+        <li data-zh-html="<strong>规范速查</strong>：按场景卡片查常用安装规定，可按事务搜索（厨房、浴室、配电盘…）。"
+            data-en-html="<strong>Code reference</strong>: scene cards for common installations, search by task (kitchen, bathroom, panel...).">
+            <strong>规范速查</strong>：按场景卡片查常用安装规定，可按事务搜索（厨房、浴室、配电盘…）。</li>
+        <li data-zh-html="<strong>计算器</strong>：压降、载流量等工具箱计算。"
+            data-en-html="<strong>Calculators</strong>: voltage drop, ampacity and other toolbox calculators.">
+            <strong>计算器</strong>：压降、载流量等工具箱计算。</li>
+      </ul>
+    </article>
+
+    <!-- Updates & Notes -->
+    <article class="guide-card">
+      <h2 data-zh="🔄 更新与说明" data-en="🔄 Updates &amp; Notes">🔄 更新与说明</h2>
+      <p data-zh="从同一链接下载最新正式版覆盖安装即可，数据保留。"
+         data-en="Download the newest formal release from the same link and install over the old version; your data stays.">
+         从同一链接下载最新正式版覆盖安装即可，数据保留。</p>
+      <div class="note-box">
+        <ul class="bullet-list" style="margin-top:0">
+          <li data-zh="目前仅安卓。" data-en="Android only for now.">目前仅安卓。</li>
+          <li data-zh="团队内测中，问题反馈给队长。" data-en="Team beta: report issues to your team lead.">团队内测中，问题反馈给队长。</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Watch app -->
+    <article class="guide-card">
+      <h2 data-zh="⌚ 手表 app (Wear OS)" data-en="⌚ Watch app (Wear OS)">⌚ 手表 app (Wear OS)</h2>
+      <p data-zh="Sparky 有原生 Wear OS 手表伴侣 app（无线调试推送安装，同其他手表 app；或手机配套 app 提示时安装）："
+         data-en="Sparky has a native Wear OS companion app (same APK package family, sideload to watch via wireless debugging like other Wear apps, or install from the phone companion app if offered):">
+         Sparky 有原生 Wear OS 手表伴侣 app（无线调试推送安装，同其他手表 app；或手机配套 app 提示时安装）：</p>
+      <ul class="bullet-list">
+        <li data-zh-html="<strong>锁盒密码</strong>：当天工地锁盒密码抬腕可见，门口不用掏手机。"
+            data-en-html="<strong>Lockbox code</strong>: today's site lockbox code on your wrist, no phone needed at the door.">
+            <strong>锁盒密码</strong>：当天工地锁盒密码抬腕可见，门口不用掏手机。</li>
+        <li data-zh-html="<strong>停车防抄牌</strong>：停车计时，付费停车到期前手表震动提醒挪车。"
+            data-en-html="<strong>Parking ticket guard</strong>: parking timer with wrist vibration before your paid parking expires.">
+            <strong>停车防抄牌</strong>：停车计时，付费停车到期前手表震动提醒挪车。</li>
+        <li data-zh-html="<strong>工时打卡</strong>：Service call 到达工作地点后在手表点击打卡开始计时，离开时再点击打卡结束计时，工时自动提交到新建工作单。"
+            data-en-html="<strong>Service-call timesheet</strong>: tap clock-in on the watch when you arrive at the job site to start timing; tap clock-out when you leave to stop, and the hours are automatically submitted to a new work order.">
+            <strong>工时打卡</strong>：Service call 到达工作地点后在手表点击打卡开始计时，离开时再点击打卡结束计时，工时自动提交到新建工作单。</li>
+        <li data-zh-html="<strong>草稿通知</strong>：新草稿与提醒推送同步到手表。"
+            data-en-html="<strong>Draft notifications</strong>: new-draft and reminder pushes mirror to the watch.">
+            <strong>草稿通知</strong>：新草稿与提醒推送同步到手表。</li>
+        <li data-zh-html="<strong>手表 AI 助手录入</strong>：配好 AI 助手录入后，对手表 Muse 说材料，草稿进收件箱手机确认。"
+            data-en-html="<strong>Voice entry via watch AI assistant</strong>: with AI assistant entry set up, speak materials to Muse on your watch; drafts land in your inbox for phone confirmation.">
+            <strong>手表 AI 助手录入</strong>：配好 AI 助手录入后，对手表 Muse 说材料，草稿进收件箱手机确认。</li>
+      </ul>
+    </article>
+
+    <!-- AI assistant entry -->
+    <article class="guide-card full">
+      <h2 data-zh="🤖 AI 助手录入" data-en="🤖 AI assistant entry">🤖 AI 助手录入</h2>
+      <p data-zh="让你的 AI 助手（Muse / Gemini）帮你录材料："
+         data-en="Let your AI assistant (Muse / Gemini) enter materials for you:">
+         让你的 AI 助手（Muse / Gemini）帮你录材料：</p>
+      <ol class="steps">
+        <li data-zh="在 Sparky 里打开 AI 助手录入设置，生成你的专属配置码（「说明书+钥匙」）。"
+            data-en="In Sparky, open the AI assistant entry settings and generate your personal config code (&quot;说明书+钥匙&quot;).">
+            在 Sparky 里打开 AI 助手录入设置，生成你的专属配置码（「说明书+钥匙」）。</li>
+        <li data-zh="把整段配置码粘贴给你的 AI 助手，无需任何技术设置。"
+            data-en="Paste the whole config code to your AI assistant in a chat. No technical setup needed.">
+            把整段配置码粘贴给你的 AI 助手，无需任何技术设置。</li>
+        <li data-zh="用大白话告诉助手材料，它会替你提交到 Sparky。"
+            data-en="Tell your assistant the materials in plain words; it submits them to Sparky for you.">
+            用大白话告诉助手材料，它会替你提交到 Sparky。</li>
+        <li data-zh-html="录入先进入<strong>你自己的待确认草稿</strong>，检查、修改后确认；只有本人能确认，确认后团队才可见。"
+            data-en-html="Entries arrive as <strong>drafts in your own inbox</strong> — review, edit if needed, and confirm. Only you can confirm your drafts; the team sees them after confirmation.">
+            录入先进入<strong>你自己的待确认草稿</strong>，检查、修改后确认；只有本人能确认，确认后团队才可见。</li>
+        <li data-zh="令牌 90 天过期，可随时在 app 里撤销。令牌泄露最多在你收件箱产生垃圾草稿，无其他风险。"
+            data-en="The token expires after 90 days and can be revoked anytime in the app. A leaked token can only create junk drafts in your inbox, nothing more.">
+            令牌 90 天过期，可随时在 app 里撤销。令牌泄露最多在你收件箱产生垃圾草稿，无其他风险。</li>
+      </ol>
+    </article>
+  </div>
+
+  <div class="sub-nav-footer">
+    <a class="btn btn-primary" href="https://github.com/WiredMax309A/sparkcheck-releases/releases/latest/download/sparkcheck-309a-v1.7.5.apk" target="_blank" rel="noopener"
+       data-zh="下载 Android 版 (v1.7.5)" data-en="Download APK (v1.7.5)">下载 Android 版 (v1.7.5)</a>
+    <a class="btn btn-ghost" href="../" data-zh="← 返回 WiredMax Apps" data-en="← Back to WiredMax Apps">← 返回 WiredMax Apps</a>
+    <a class="btn btn-ghost" href="https://github.com/WiredMax309A/sparkcheck-releases" target="_blank" rel="noopener"
+       data-zh="GitHub 发布仓库" data-en="Releases Repo">GitHub 发布仓库</a>
+  </div>
+
+  <footer>
+    © <span id="year"></span> WiredMax · app.wiredmax.cv/sparky ·
+    <a href="https://github.com/WiredMax309A/sparkcheck-releases/releases" target="_blank" rel="noopener">GitHub Releases</a>
+  </footer>
+</div>
+<script src="../lang.js"></script>
+</body>
+</html>

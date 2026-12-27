@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GeoCue — Install &amp; Guide | WiredMax Apps</title>
+<meta name="description" content="Official install guide and privacy notes for GeoCue v1.1.0 — geofencing reminders for Android phone and Wear OS watch.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M55 5 L20 55 L45 55 L38 95 L80 40 L52 40 Z' fill='%2338e1ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="theme-cyan">
+<div class="backdrop"></div><div class="grid"></div>
+<div class="wrap">
+  <header>
+    <a class="logo" href="../">
+      <svg viewBox="0 0 100 100"><path d="M55 5 L20 55 L45 55 L38 95 L80 40 L52 40 Z" fill="#ffb020"/></svg>
+      Wired<span>Max</span>&nbsp;Apps
+    </a>
+    <div class="header-actions">
+      <a class="back-link" href="../" data-zh="← 返回首页" data-en="← All Apps">← 返回首页</a>
+      <button class="lang-btn" id="langBtn" onclick="toggleLang()">EN</button>
+    </div>
+  </header>
+
+  <section class="sub-hero">
+    <div class="app-icon">📍</div>
+    <div><span class="badge" data-zh="已发布 · 正式版 v1.1.0" data-en="Released · Official Release v1.1.0">已发布 · 正式版 v1.1.0</span></div>
+    <h1><span class="grad">GeoCue</span></h1>
+    <p data-zh="地理围栏提醒：离家提醒带齐东西、到公司提醒打卡。位置数据只存本地，无服务器。"
+       data-en="Geofencing reminders for Android phone + Wear OS watch. Reminds you to bring essentials when leaving home and to clock in at work. Locations stay on device, no server.">
+       地理围栏提醒：离家提醒带齐东西、到公司提醒打卡。位置数据只存本地，无服务器。</p>
+    <div class="meta-row">
+      <span class="meta-pill accent">v1.1.0</span>
+      <span class="meta-pill" data-zh="Android 手机 + Wear OS 手表" data-en="Android Phone + Wear OS">Android 手机 + Wear OS 手表</span>
+      <span class="meta-pill" data-zh="纯本地 · 无账号" data-en="On-device · No account">纯本地 · 无账号</span>
+    </div>
+    <div class="cta">
+      <a class="btn btn-cyan" href="https://github.com/WiredMax309A/geocue-releases/releases/latest/download/geocue-1.1.0.apk" target="_blank" rel="noopener"
+         data-zh="下载 Android 版 (v1.1.0)" data-en="Download APK (v1.1.0)">下载 Android 版 (v1.1.0)</a>
+      <a class="btn btn-ghost" href="https://github.com/WiredMax309A/geocue-releases/releases" target="_blank" rel="noopener"
+         data-zh="查看 GitHub 发布页" data-en="GitHub Releases">查看 GitHub 发布页</a>
+    </div>
+  </section>
+
+  <div class="guide-grid">
+    <!-- Install on phone -->
+    <article class="guide-card">
+      <h2 data-zh="📱 手机安装" data-en="📱 Install on phone">📱 手机安装</h2>
+      <ol class="steps">
+        <li data-zh="下载 APK 点开安装（提示时允许「安装未知应用」）。"
+            data-en="Download the APK and tap to install (allow &quot;install unknown apps&quot; if prompted).">
+            下载 APK 点开安装（提示时允许「安装未知应用」）。</li>
+        <li data-zh="打开 GeoCue，在地图上添加区域（家、公司）。"
+            data-en="Open GeoCue, add your zones (home, work) on the map.">
+            打开 GeoCue，在地图上添加区域（家、公司）。</li>
+        <li data-zh-html="授权：定位选<strong>始终允许</strong>（围栏必需），通知<strong>允许</strong>。"
+            data-en-html="Grant permissions: Location <strong>Allow all the time</strong> (background location is required for geofencing), Notifications <strong>Allow</strong>.">
+            授权：定位选<strong>始终允许</strong>（围栏必需），通知<strong>允许</strong>。</li>
+        <li data-zh="提醒延迟时关闭电池优化（设置 → 应用 → GeoCue → 电池 → 不受限制）。"
+            data-en="Turn off battery optimization for GeoCue if reminders are delayed (Settings → Apps → GeoCue → Battery → Unrestricted).">
+            提醒延迟时关闭电池优化（设置 → 应用 → GeoCue → 电池 → 不受限制）。</li>
+      </ol>
+    </article>
+
+    <!-- Install on watch -->
+    <article class="guide-card">
+      <h2 data-zh="⌚ 手表安装 (Wear OS)" data-en="⌚ Install on watch">⌚ 手表安装 (Wear OS)</h2>
+      <p data-zh="Wear OS 不能直接点装 APK，需用同一 APK 侧载："
+         data-en="Wear OS has no direct APK install; sideload the same APK:">
+         Wear OS 不能直接点装 APK，需用同一 APK 侧载：</p>
+      <ol class="steps">
+        <li data-zh="手表：设置 → 关于 → 连点版本号 7 次开启开发者选项。"
+            data-en="Watch: Settings → About → tap Build number 7 times to enable Developer options.">
+            手表：设置 → 关于 → 连点版本号 7 次开启开发者选项。</li>
+        <li data-zh="手表：设置 → 开发者选项 → 无线调试开 → 配对新设备，记下配对码和 IP:端口。"
+            data-en="Watch: Settings → Developer options → Wireless debugging ON → Pair new device, note the pairing code and IP:port.">
+            手表：设置 → 开发者选项 → 无线调试开 → 配对新设备，记下配对码和 IP:端口。</li>
+        <li data-zh-html="手机：装 <strong>Bugjaeger</strong>（Play 商店免费），用配对码与手表配对、连接，把 GeoCue APK 安装到手表。"
+            data-en-html="Phone: install <strong>Bugjaeger</strong> (free on Play Store), pair with the watch using the code, connect, then install the GeoCue APK to the watch.">
+            手机：装 <strong>Bugjaeger</strong>（Play 商店免费），用配对码与手表配对、连接，把 GeoCue APK 安装到手表。</li>
+        <li data-zh="手表：提示时允许 GeoCue 全屏提醒（设置 → 应用 → GeoCue）。"
+            data-en="Watch: allow full-screen reminders for GeoCue if prompted (Settings → Apps → GeoCue).">
+            手表：提示时允许 GeoCue 全屏提醒（设置 → 应用 → GeoCue）。</li>
+        <li data-zh="区域自动从手机同步。在手机 app 发预览提醒测试震动。"
+            data-en="Zones sync from phone automatically. Send a preview alert from the phone app to test vibration.">
+            区域自动从手机同步。在手机 app 发预览提醒测试震动。</li>
+      </ol>
+    </article>
+
+    <!-- Alert controls -->
+    <article class="guide-card">
+      <h2 data-zh="🔔 提醒操作" data-en="🔔 Alert controls">🔔 提醒操作</h2>
+      <ul class="bullet-list">
+        <li data-zh="间歇震动（震 3 下停 2 秒循环），10 秒自动停。"
+            data-en="Vibration is intermittent (3 pulses, pause, repeat), stops after 10 seconds.">
+            间歇震动（震 3 下停 2 秒循环），10 秒自动停。</li>
+        <li data-zh="停震：抬腕、双指捏合、翻腕、轻触、转表冠、侧键，任意操作即可。"
+            data-en="Stop vibration: raise wrist, double pinch, wrist turn, tap, crown rotate, side button.">
+            停震：抬腕、双指捏合、翻腕、轻触、转表冠、侧键，任意操作即可。</li>
+        <li data-zh="第二次翻腕关闭提醒页；捏合只停震不关页。"
+            data-en="Second wrist turn closes the reminder. Pinch only stops vibration, page stays.">
+            第二次翻腕关闭提醒页；捏合只停震不关页。</li>
+      </ul>
+    </article>
+
+    <!-- Privacy -->
+    <article class="guide-card">
+      <h2 data-zh="🔒 隐私" data-en="🔒 Privacy">🔒 隐私</h2>
+      <p data-zh="所有位置与区域仅存手机和手表本地。无账号、无服务器、无追踪。"
+         data-en="All locations and zones are stored locally on your phone and watch. No account, no server, no tracking.">
+         所有位置与区域仅存手机和手表本地。无账号、无服务器、无追踪。</p>
+      <div class="note-box"
+           data-zh="无需账号、无服务器、无追踪 — 从上方官方 Releases 链接直接下载 geocue-1.1.0.apk。"
+           data-en="No account, no server, no tracking — download geocue-1.1.0.apk directly from the official Releases link above.">
+           无需账号、无服务器、无追踪 — 从上方官方 Releases 链接直接下载 geocue-1.1.0.apk。</div>
+    </article>
+  </div>
+
+  <div class="sub-nav-footer">
+    <a class="btn btn-cyan" href="https://github.com/WiredMax309A/geocue-releases/releases/latest/download/geocue-1.1.0.apk" target="_blank" rel="noopener"
+       data-zh="下载 Android 版 (v1.1.0)" data-en="Download APK (v1.1.0)">下载 Android 版 (v1.1.0)</a>
+    <a class="btn btn-ghost" href="../" data-zh="← 返回 WiredMax Apps" data-en="← Back to WiredMax Apps">← 返回 WiredMax Apps</a>
+    <a class="btn btn-ghost" href="https://github.com/WiredMax309A/geocue-releases" target="_blank" rel="noopener"
+       data-zh="GitHub 发布仓库" data-en="Releases Repo">GitHub 发布仓库</a>
+  </div>
+
+  <footer>
+    © <span id="year"></span> WiredMax · app.wiredmax.cv/geocue ·
+    <a href="https://github.com/WiredMax309A/geocue-releases/releases" target="_blank" rel="noopener">GitHub Releases</a>
+  </footer>
+</div>
+<script src="../lang.js"></script>
+</body>
+</html>
