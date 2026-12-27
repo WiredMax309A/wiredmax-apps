@@ -86,9 +86,11 @@ body.theme-amber .btn-ghost:hover{border-color:var(--amber);color:var(--amber)}
 .card.green::before{background:linear-gradient(90deg,var(--green),#1db9a8)}
 .card.green:hover{border-color:rgba(61,220,151,.45)}
 .icon{width:58px;height:58px;border-radius:16px;display:flex;align-items:center;justify-content:center;
-  font-size:1.7rem;margin-bottom:18px;background:rgba(255,176,32,.12);border:1px solid rgba(255,176,32,.3)}
+  font-size:1.7rem;margin-bottom:18px;background:rgba(255,176,32,.12);border:1px solid rgba(255,176,32,.3);overflow:hidden}
 .cyan .icon{background:rgba(56,225,255,.10);border-color:rgba(56,225,255,.3)}
 .green .icon{background:rgba(61,220,151,.10);border-color:rgba(61,220,151,.3)}
+.icon.icon-img,.sub-hero .app-icon.icon-img{padding:0;background:var(--bg2);box-shadow:0 8px 22px rgba(0,0,0,.38)}
+.icon.icon-img img,.sub-hero .app-icon.icon-img img{width:100%;height:100%;display:block;object-fit:cover;border-radius:inherit}
 .card h3{font-size:1.35rem;font-weight:800;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .status{font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:999px;letter-spacing:.04em}
 .st-live{background:rgba(61,220,151,.15);color:var(--green);border:1px solid rgba(61,220,151,.4)}
