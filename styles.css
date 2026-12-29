@@ -21,7 +21,7 @@ body{
 body.theme-cyan .backdrop{
   background:
     radial-gradient(900px 500px at 85% -10%, rgba(56,225,255,.16), transparent 60%),
-    radial-gradient(800px 520px at -10% 30%, rgba(43,140,255,.11), transparent 60%),
+    radial-gradient(800px 520px at -10% 30%, rgba(56,225,255,.10), transparent 60%),
     linear-gradient(180deg,var(--bg) 0%,var(--bg2) 55%,var(--bg) 100%);
 }
 .grid{position:fixed;inset:0;z-index:-1;opacity:.5;
@@ -54,7 +54,7 @@ h1 .grad{background:linear-gradient(92deg,var(--amber),var(--amber2) 55%,var(--c
   -webkit-background-clip:text;background-clip:text;color:transparent}
 body.theme-amber h1 .grad{background:linear-gradient(92deg,var(--amber),var(--amber2));
   -webkit-background-clip:text;background-clip:text;color:transparent}
-body.theme-cyan h1 .grad{background:linear-gradient(92deg,var(--cyan),#2b8cff);
+body.theme-cyan h1 .grad{background:linear-gradient(92deg,var(--cyan),#0fb9d8);
   -webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{max-width:640px;margin:0 auto;color:var(--muted);font-size:1.08rem}
 .hero .cta{margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
@@ -64,12 +64,12 @@ body.theme-cyan h1 .grad{background:linear-gradient(92deg,var(--cyan),#2b8cff);
 .btn-primary{background:linear-gradient(92deg,var(--amber),var(--amber2));color:#1a1205;
   box-shadow:0 8px 28px rgba(255,150,20,.35)}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(255,150,20,.45)}
-.btn-cyan{background:linear-gradient(92deg,var(--cyan),#2b8cff);color:#04151f;
+.btn-cyan{background:linear-gradient(92deg,var(--cyan),#0fb9d8);color:#04151f;
   box-shadow:0 8px 28px rgba(56,225,255,.32)}
 .btn-cyan:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(56,225,255,.45)}
-.btn-ghost{border:1px solid var(--line);color:var(--text);background:var(--card)}
+.btn-ghost{border:1.5px solid var(--cyan);color:var(--cyan);background:rgba(56,225,255,.05)}
 .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
-body.theme-amber .btn-ghost:hover{border-color:var(--amber);color:var(--amber)}
+body.theme-amber .btn-ghost{border-color:var(--amber);color:var(--amber);background:rgba(255,176,32,.05)}
 .btn-disabled{border:1px dashed var(--line);color:var(--muted);cursor:default;background:transparent}
 
 /* landing sections & cards */
@@ -82,7 +82,7 @@ body.theme-amber .btn-ghost:hover{border-color:var(--amber);color:var(--amber)}
   background:linear-gradient(90deg,var(--amber),var(--amber2));opacity:0;transition:.25s}
 .card:hover{transform:translateY(-5px);border-color:rgba(255,176,32,.45)}
 .card:hover::before{opacity:1}
-.card.cyan::before{background:linear-gradient(90deg,var(--cyan),#2b8cff)}
+.card.cyan::before{background:linear-gradient(90deg,var(--cyan),#0fb9d8)}
 .card.cyan:hover{border-color:rgba(56,225,255,.45)}
 .card.green::before{background:linear-gradient(90deg,var(--green),#1db9a8)}
 .card.green:hover{border-color:rgba(61,220,151,.45)}
@@ -134,7 +134,7 @@ body.theme-cyan .meta-pill.accent{border-color:rgba(56,225,255,.4);color:var(--c
 .guide-card.full{grid-column:1 / -1}
 .guide-card::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;
   background:linear-gradient(90deg,var(--amber),var(--amber2));opacity:.75}
-body.theme-cyan .guide-card::before{background:linear-gradient(90deg,var(--cyan),#2b8cff)}
+body.theme-cyan .guide-card::before{background:linear-gradient(90deg,var(--cyan),#0fb9d8)}
 .guide-card h2{font-size:1.25rem;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:8px}
 .guide-card p{color:var(--muted);font-size:.96rem}
 .guide-card p + p{margin-top:10px}
